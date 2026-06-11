@@ -1,0 +1,8 @@
+{
+  "name": "hero-site-gen",
+  "version": "0.1.0",
+  "description": "Guide anyone through building a distinctive personal 'hero' website — gather content, pick sections by persona, choose a look in a live browser preview, and deploy to Vercel + Hover.",
+  "author": {
+    "name": "swinney"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "hero-site-gen",
+  "owner": {
+    "name": "swinney"
+  },
+  "plugins": [
+    {
+      "name": "hero-site-gen",
+      "source": "./hero-site-gen",
+      "description": "Guide anyone through building a distinctive personal 'hero' website — gather their content conversationally, pick sections by persona, choose a look in a live browser preview, then deploy to Vercel on a custom domain."
+    }
+  ]
+}

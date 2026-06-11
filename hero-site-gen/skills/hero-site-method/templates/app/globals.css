@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+  Tailwind tokens map to CSS variables whose VALUES are injected at runtime by ThemeStyle from the
+  chosen Theme (see lib/theme.ts). This indirection is what lets the design selector swap looks
+  instantly. Fonts come from next/font (layout.tsx) as --font-display / --font-sans / --font-mono.
+*/
+@theme {
+  --color-paper: var(--paper, #faf7f2);
+  --color-paper-deep: var(--paper-deep, #f3ede2);
+  --color-ink: var(--ink, #1c1917);
+  --color-ink-soft: var(--ink-soft, #44403c);
+  --color-muted: var(--muted, #78716c);
+  --color-faint: var(--faint, #a8a29e);
+  --color-line: var(--line, #eae2d6);
+  --color-card: var(--card, #ffffff);
+  --color-accent: var(--accent, #b45309);
+  --color-accent-deep: var(--accent-deep, #92400e);
+  --color-accent-soft: var(--accent-soft, #fbf0e4);
+
+  --font-display: var(--font-display-family), Georgia, serif;
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background-color: var(--color-accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+
+  /* Subtle grain for warmth/depth (toggle via the theme's `grain`). */
+  body[data-grain="true"]::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .reveal { opacity: 0; transform: translateY(14px); animation: reveal 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+
+  .link-underline {
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-size: 0% 1.5px; background-repeat: no-repeat; background-position: left bottom;
+    transition: background-size 0.3s cubic-bezier(0.22,1,0.36,1);
+  }
+  .link-underline:hover { background-size: 100% 1.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
